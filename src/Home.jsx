@@ -3,22 +3,11 @@ import axios from "axios";
 import "./style.css";
 
 function Home() {
-  const [doctors, setDoctors] = useState([]);
   const [patients, setPatients] = useState([]);
 
   useEffect(() => {
-    fetchDoctors();
     fetchPatients();
   }, []);
-
-  const fetchDoctors = async () => {
-    try {
-      const res = await axios.get("https://doc-back.onrender.com/doctors");
-      setDoctors(res.data);
-    } catch (err) {
-      console.error("Error fetching doctors", err);
-    }
-  };
 
   const fetchPatients = async () => {
     try {
@@ -32,16 +21,6 @@ function Home() {
   return (
     <div className="container">
       <h2>🏠 Home - Hospital Overview</h2>
-
-      <h3>👨‍⚕️ Doctors List</h3>
-      <div className="card-container">
-        {doctors.map((d, i) => (
-          <div key={i} className="card">
-            <h4>{d.name}</h4>
-            <p><b>Specialization:</b> {d.specialization}</p>
-          </div>
-        ))}
-      </div>
 
       <h3>🧑‍🤝‍🧑 Patients List</h3>
       <div className="card-container">
