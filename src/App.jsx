@@ -1,22 +1,16 @@
 import React from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
-import Home from "./Home.jsx";
-import Doctors from "./Doctors.jsx";
-import Patients from "./Patients.jsx";
-import Login from "./Login.jsx";
-import Register from "./Register.jsx";
+import { Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar.jsx";
+import Home from "./components/Home.jsx";
+import Doctors from "./components/Doctors.jsx";
+import Patients from "./components/Patients.jsx";
+import Login from "./components/Login.jsx";
+import Register from "./components/Register.jsx";
 
 function App() {
   return (
-    <BrowserRouter>
-      <nav>
-        <Link to="/">Home</Link> |{" "}
-        <Link to="/doctors">Doctors</Link> |{" "}
-        <Link to="/patients">Patients</Link> |{" "}
-        <Link to="/login">Login</Link> |{" "}
-        <Link to="/register">Register</Link>
-      </nav>
-
+    <div>
+      <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/doctors" element={<Doctors />} />
@@ -24,9 +18,8 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
       </Routes>
-    </BrowserRouter>
+    </div>
   );
 }
 
 export default App;
-

@@ -1,40 +1,42 @@
 import React, { useState } from "react";
+import axios from "axios";
+import "./style.css";
 
-export default function Register() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+function Register() {
+  const [patient, setPatient] = useState({
+    name: "",
+    age: "",
+    gender: "",
+    disease: "",
+    doctor: { name: "", specialization: "" }
+  });
 
-  const handleRegister = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Registering:", name, email, password);
-    alert("Registered successfully (dummy)");
+    try {
+      await axios.post("https://doc-back.onrender.com/patients", patient);
+      alert("Patient added successfully!");
+      setPatient({ name: "", age: "", gender: "", disease: "", doctor: { name: "", specialization: "" } });
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
-    <div>
-      <h2>Register Page</h2>
-      <form onSubmit={handleRegister}>
-        <input
-          type="text"
-          placeholder="Enter Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        /><br />
-        <input
-          type="email"
-          placeholder="Enter Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        /><br />
-        <input
-          type="password"
-          placeholder="Enter Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        /><br />
-        <button type="submit">Register</button>
+    <div className="container">
+      <h2>📝 Register Patient</h2>
+      <form className="form" onSubmit={handleSubmit}>
+        <input type="text" placeholder="Name" value={patient.name} onChange={(e) => setPatient({...patient, name: e.target.value})} required />
+        <input type="number" placeholder="Age" value={patient.age} onChange={(e) => setPatient({...patient, age: e.target.value})} required />
+        <input type="text" placeholder="Gender" value={patient.gender} onChange={(e) => setPatient({...patient, gender: e.target.value})} required />
+        <input type="text" placeholder="Disease" value={patient.disease} onChange={(e) => setPatient({...patient, disease: e.target.value})} required />
+        <input type="text" placeholder="Doctor Name" value={patient.doctor.name} onChange={(e) => setPatient({...patient, doctor: {...patient.doctor, name: e.target.value}})} required />
+        <input type="text" placeholder="Specialization" value={patient.doctor.specialization} onChange={(e) => setPatient({...patient, doctor: {...patient.doctor, specialization: e.target.value}})} required />
+        <button type="submit">Register Patient</button>
       </form>
     </div>
   );
 }
+
+export default Register;
+
